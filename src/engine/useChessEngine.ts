@@ -7,7 +7,8 @@ export function useChessEngine(fen: string, shouldMove: boolean, opponent: Oppon
 
   useEffect(() => {
     try {
-      const worker = new Worker('/stockfish/stockfish-19-lite-single.js')
+      const workerUrl = `${import.meta.env.BASE_URL}stockfish/stockfish-19-lite-single.js`
+      const worker = new Worker(workerUrl)
       workerRef.current = worker
       worker.postMessage('uci')
       worker.postMessage(`setoption name Skill Level value ${opponent.skill}`)
